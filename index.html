@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>思思的专属菜谱</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function(){
+      // 初始化EmailJS（使用示例User ID，请替换为你的实际User ID）
+      emailjs.init("h1TAKjDTbuboQMt8f");
+    })();
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>💌 思思的专属菜谱</h1>
+      <p class="subtitle">你想吃什么，我都做给你</p>
+    </header>
+    
+    <div class="search-box">
+      <input type="text" id="search" placeholder="请搜索菜名">
+    </div>
+    
+    <!-- 菜单容器：JS 会自动填充菜品 -->
+    <div class="menu-grid" id="menu"></div>
+
+    <!-- 详情弹窗 -->
+    <div class="modal" id="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div id="detail"></div>
+      </div>
+    </div>
+
+    <!-- 点单区 -->
+    <div class="order-section">
+      <h3>🍽️ 点我今天想吃</h3>
+      <select id="orderSelect"></select>
+      <button id="orderBtn">通知宝宝</button>
+      <p id="orderMsg"></p>
+    </div>
+
+    <!-- 底部信息 -->
+    <footer>
+      <p>❤️ 思思的爱心厨房 ❤️</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
